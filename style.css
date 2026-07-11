@@ -1,0 +1,31 @@
+body{
+    font-family: Arial;
+    background: #eeeeee;
+    text-align: center;
+}
+
+header,footer{
+    background: skyblue;
+    padding:20px;
+    margin:20px;
+}
+
+.profile{
+    width:400px;
+    margin:auto;
+    padding:20px;
+    border:2px solid black;
+    background: white;
+}
+
+.profile img{
+    border-radius:15px;
+}
+
+h2{
+    font-size:30px;
+}
+
+p{
+    font-size:18px;
+}
