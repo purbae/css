@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Portfolio</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:white;
+color:black;
+}
+
+nav button{
+margin:5px;
+padding:10px;
+}
+
+.section{
+display:none;
+border:1px solid black;
+padding:20px;
+margin-top:20px;
+}
+
+#about{
+display:block;
+}
+
+.error{
+color:red;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2 id="greeting"></h2>
+
+<button onclick="theme()">Dark/Light Mode</button>
+
+<nav>
+
+<button onclick="show('about')">About</button>
+
+<button onclick="show('project')">Projects</button>
+
+<button onclick="show('contact')">Contact</button>
+
+</nav>
+
+<div id="about" class="section">
+
+<h3>About Me</h3>
+
+<p>I am a student.</p>
+
+</div>
+
+<div id="project" class="section">
+
+<h3>Projects</h3>
+
+<p>Web Technology Lab Project</p>
+
+</div>
+
+<div id="contact" class="section">
+
+<input type="text" id="name" placeholder="Name">
+
+<p id="n" class="error"></p>
+
+<input type="text" id="email" placeholder="Email">
+
+<p id="e" class="error"></p>
+
+<textarea id="msg" placeholder="Message"></textarea>
+
+<p id="m" class="error"></p>
+
+<br>
+
+<button onclick="check()">Submit</button>
+
+</div>
+
+<script>
+
+let dark=false;
+
+function theme(){
+
+if(dark){
+
+document.body.style.background="white";
+document.body.style.color="black";
+dark=false;
+
+}
+
+else{
+
+document.body.style.background="black";
+document.body.style.color="white";
+dark=true;
+
+}
+
+}
+
+function show(id){
+
+let s=document.getElementsByClassName("section");
+
+for(let i=0;i<s.length;i++){
+
+s[i].style.display="none";
+
+}
+
+document.getElementById(id).style.display="block";
+
+}
+
+let hour=new Date().getHours();
+
+if(hour<12)
+document.getElementById("greeting").innerHTML="Good Morning";
+
+else if(hour<18)
+document.getElementById("greeting").innerHTML="Good Afternoon";
+
+else
+document.getElementById("greeting").innerHTML="Good Evening";
+
+function check(){
+
+document.getElementById("n").innerHTML="";
+document.getElementById("e").innerHTML="";
+document.getElementById("m").innerHTML="";
+
+let ok=true;
+
+if(document.getElementById("name").value==""){
+
+document.getElementById("n").innerHTML="Enter Name";
+
+ok=false;
+
+}
+
+let email=document.getElementById("email").value;
+
+if(email.indexOf("@")==-1){
+
+document.getElementById("e").innerHTML="Invalid Email";
+
+ok=false;
+
+}
+
+if(document.getElementById("msg").value.length<10){
+
+document.getElementById("m").innerHTML="Minimum 10 characters";
+
+ok=false;
+
+}
+
+if(ok){
+
+alert("Message Sent");
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

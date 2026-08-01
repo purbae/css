@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Style Manipulation</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+}
+
+p{
+border:1px solid black;
+padding:20px;
+width:400px;
+margin:auto;
+font-size:20px;
+}
+
+button{
+margin:5px;
+padding:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Style Manipulation</h2>
+
+<p id="para">
+This is a sample paragraph.
+</p>
+
+<br>
+
+<button onclick="bg()">Background</button>
+
+<button onclick="font()">Increase Font</button>
+
+<button onclick="center()">Center Text</button>
+
+<button onclick="resetStyle()">Reset</button>
+
+<script>
+
+let size=20;
+
+function bg(){
+document.getElementById("para").style.background="yellow";
+}
+
+function font(){
+size=size+2;
+document.getElementById("para").style.fontSize=size+"px";
+}
+
+function center(){
+document.getElementById("para").style.textAlign="center";
+}
+
+function resetStyle(){
+
+size=20;
+
+let p=document.getElementById("para");
+
+p.style.background="white";
+p.style.fontSize="20px";
+p.style.textAlign="left";
+
+}
+
+</script>
+
+</body>
+
+</html>

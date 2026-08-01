@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Editable Table</title>
+
+<style>
+
+body{
+font-family:Arial;
+}
+
+table{
+border-collapse:collapse;
+width:70%;
+margin-top:20px;
+}
+
+table,th,td{
+border:1px solid black;
+padding:10px;
+}
+
+input{
+margin:5px;
+padding:5px;
+}
+
+button{
+padding:5px 10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Student Management</h2>
+
+<input type="text" id="name" placeholder="Name">
+
+<input type="text" id="roll" placeholder="Roll">
+
+<input type="text" id="dept" placeholder="Department">
+
+<button onclick="addStudent()">Add Student</button>
+
+<table id="table">
+
+<tr>
+
+<th>Name</th>
+<th>Roll</th>
+<th>Department</th>
+<th>Action</th>
+
+</tr>
+
+</table>
+
+<script>
+
+function addStudent(){
+
+let name=document.getElementById("name").value;
+let roll=document.getElementById("roll").value;
+let dept=document.getElementById("dept").value;
+
+if(name=="" || roll=="" || dept==""){
+alert("Fill all fields");
+return;
+}
+
+let table=document.getElementById("table");
+
+let row=table.insertRow();
+
+row.insertCell(0).innerHTML=name;
+row.insertCell(1).innerHTML=roll;
+row.insertCell(2).innerHTML=dept;
+
+let action=row.insertCell(3);
+
+action.innerHTML="<button onclick='deleteRow(this)'>Delete</button>";
+
+document.getElementById("name").value="";
+document.getElementById("roll").value="";
+document.getElementById("dept").value="";
+
+}
+
+function deleteRow(btn){
+
+btn.parentNode.parentNode.remove();
+
+}
+
+</script>
+
+</body>
+
+</html>

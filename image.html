@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Image Slider</title>
+
+<style>
+
+body{
+    text-align:center;
+    font-family:Arial;
+}
+
+img{
+    width:500px;
+    height:300px;
+}
+
+button{
+    padding:10px;
+    margin:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Travel Image Slider</h2>
+
+<img id="slider">
+
+<br>
+
+<button onclick="previous()">Previous</button>
+<button onclick="next()">Next</button>
+
+<script>
+
+let images=[
+"https://picsum.photos/id/1015/500/300",
+"https://picsum.photos/id/1016/500/300",
+"https://picsum.photos/id/1025/500/300"
+];
+
+let index=0;
+
+document.getElementById("slider").src=images[index];
+
+function next(){
+
+index++;
+
+if(index>=images.length){
+    index=0;
+}
+
+document.getElementById("slider").src=images[index];
+
+}
+
+function previous(){
+
+index--;
+
+if(index<0){
+    index=images.length-1;
+}
+
+document.getElementById("slider").src=images[index];
+
+}
+
+setInterval(next,3000);
+
+</script>
+
+</body>
+</html>

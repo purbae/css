@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Dynamic Form</title>
+
+<style>
+
+body{
+font-family:Arial;
+}
+
+div{
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Registration Form</h2>
+
+<select onchange="showField()" id="user">
+
+<option value="">Select</option>
+<option>Student</option>
+<option>Teacher</option>
+
+</select>
+
+<div id="rollBox" style="display:none;">
+
+Roll Number
+
+<input type="text">
+
+</div>
+
+<div id="deptBox" style="display:none;">
+
+Department
+
+<input type="text">
+
+</div>
+
+<script>
+
+function showField(){
+
+let value=document.getElementById("user").value;
+
+if(value=="Student"){
+
+document.getElementById("rollBox").style.display="block";
+
+document.getElementById("deptBox").style.display="none";
+
+}
+
+else if(value=="Teacher"){
+
+document.getElementById("deptBox").style.display="block";
+
+document.getElementById("rollBox").style.display="none";
+
+}
+
+else{
+
+document.getElementById("rollBox").style.display="none";
+
+document.getElementById("deptBox").style.display="none";
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

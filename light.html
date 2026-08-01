@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dark Light Mode</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            margin:0;
+            background:white;
+            color:black;
+        }
+
+        header, main, footer{
+            border:1px solid black;
+            padding:20px;
+            margin:20px;
+        }
+
+        button{
+            padding:10px 20px;
+            margin:20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header id="header">
+    <h2>My Portfolio</h2>
+</header>
+
+<main id="content">
+    <p>Welcome to my portfolio website.</p>
+
+    <button onclick="changeMode()" id="btn">
+        Switch to Dark Mode
+    </button>
+</main>
+
+<footer id="footer">
+    Copyright Purba
+</footer>
+
+<script>
+
+let dark = false;
+
+function changeMode(){
+
+    let body = document.body;
+    let header = document.getElementById("header");
+    let content = document.getElementById("content");
+    let footer = document.getElementById("footer");
+    let btn = document.getElementById("btn");
+
+    if(dark == false){
+
+        body.style.background = "black";
+        body.style.color = "white";
+
+        header.style.background = "#333";
+        content.style.background = "#333";
+        footer.style.background = "#333";
+
+        header.style.borderColor = "white";
+        content.style.borderColor = "white";
+        footer.style.borderColor = "white";
+
+        btn.innerHTML = "Switch to Light Mode";
+
+        dark = true;
+        
+
+    }
+    else{
+
+        body.style.background = "white";
+        body.style.color = "black";
+
+        header.style.background = "white";
+        content.style.background = "white";
+        footer.style.background = "white";
+
+        header.style.borderColor = "black";
+        content.style.borderColor = "black";
+        footer.style.borderColor = "black";
+
+        btn.innerHTML = "Switch to Dark Mode";
+
+        dark = false;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
